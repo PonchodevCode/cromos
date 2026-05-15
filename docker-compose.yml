@@ -1,0 +1,16 @@
+name: laminas
+
+services:
+  web:
+    build: .
+    container_name: laminas-web
+    ports:
+      - "9087:80"
+    networks:
+      - laminas-net
+    restart: unless-stopped
+
+networks:
+  laminas-net:
+    name: laminas-network
+    driver: bridge

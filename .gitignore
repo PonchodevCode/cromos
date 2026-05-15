@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+
+# Imagen personal / local (no subir)
+public/assets/demo-user.png
+
+# Máscaras de dígitos con estética de marca deportiva propietaria — añade las tuyas en local (ver README en assets)
+public/assets/edition*-mask.png
+public/assets/edition*.png
+
+# Fuente con nombre comercial de competición — si la tienes en local, copia en public/fonts/ (no se versiona)
+public/fonts/*.ttf
+public/fonts/*.otf
+*.ttf

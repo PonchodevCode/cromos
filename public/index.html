@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Láminas Coleccionables — Proyecto escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Láminas Coleccionables</h1>
+      <p class="tagline">Sube tu foto y créate una lámina estilo álbum — diseño original para clase</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel-controls">
+      <section class="block">
+        <h2>1. País (colores del «26»)</h2>
+        <label class="field">
+          <span>Selecciona país</span>
+          <select id="countrySelect"></select>
+        </label>
+        <label class="field">
+          <span>Código en la lámina</span>
+          <input type="text" id="countryCode" maxlength="3" placeholder="COL" value="COL" />
+        </label>
+        <div class="flag-preview" id="flagPreview" aria-hidden="true"></div>
+      </section>
+
+      <section class="block">
+        <h2>2. Color de fondo</h2>
+        <div class="bg-preset-grid" id="bgPresetGrid"></div>
+        <label class="field field-color" id="customBgWrap" hidden>
+          <span>Color personalizado</span>
+          <input type="color" id="customBgColor" value="#3db8b0" />
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>3. Tu foto</h2>
+        <p class="hint">Puedes subir JPG o PNG. Si el fondo es blanco o claro, actívalo abajo para recortarte automáticamente (como en un cromo recortado).</p>
+        <label class="upload-btn">
+          <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden />
+          Subir foto
+        </label>
+        <button type="button" class="btn-ghost" id="demoPhoto">Probar con foto de ejemplo</button>
+        <button type="button" class="btn-ghost" id="clearPhoto">Quitar foto</button>
+        <label class="checkbox-field">
+          <input type="checkbox" id="removeWhiteBg" checked />
+          <span>Quitar fondo blanco automáticamente</span>
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>4. Datos de la lámina</h2>
+        <label class="field">
+          <span>Nombre completo</span>
+          <input type="text" id="playerName" maxlength="28" placeholder="Ej: Alfonso Martínez" />
+        </label>
+        <label class="field">
+          <span>Fecha de nacimiento</span>
+          <input type="text" id="playerBirth" maxlength="14" placeholder="13-1-1997" />
+        </label>
+        <label class="field field-row-2">
+          <span>
+            <span class="sub-label">Altura</span>
+            <input type="text" id="playerHeight" maxlength="10" placeholder="1,80 m" />
+          </span>
+          <span>
+            <span class="sub-label">Peso</span>
+            <input type="text" id="playerWeight" maxlength="10" placeholder="70 kg" />
+          </span>
+        </label>
+        <label class="field">
+          <span>Equipo / instituto</span>
+          <input type="text" id="playerTeam" maxlength="32" placeholder="3º ESO — Instituto Los Andes" />
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>5. Emblema y sello (editables)</h2>
+        <label class="field">
+          <span>Icono superior</span>
+          <select id="badgeIcon">
+            <option value="copa" selected>Copa / trofeo</option>
+            <option value="estrella">Estrella</option>
+            <option value="balon">Balón</option>
+            <option value="ninguno">Sin icono</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Texto bajo el icono (línea 1)</span>
+          <input type="text" id="badgeLine1" maxlength="12" value="COPA" placeholder="COPA" />
+        </label>
+        <label class="field">
+          <span>Texto bajo el icono (línea 2)</span>
+          <input type="text" id="badgeLine2" maxlength="14" value="ESCOLAR" placeholder="ESCOLAR" />
+        </label>
+        <label class="field">
+          <span>Texto del sello amarillo</span>
+          <input type="text" id="stampLabel" maxlength="10" value="ÁLBUM" placeholder="ÁLBUM" />
+        </label>
+      </section>
+
+      <section class="block block-layout">
+        <h2>6. Posicionar elementos</h2>
+        <p class="hint">Elige un elemento y muévelo con los controles o arrastrándolo en la vista previa.</p>
+        <label class="field">
+          <span>Elemento activo</span>
+          <select id="layoutTarget"></select>
+        </label>
+        <div id="layoutControls" class="layout-controls"></div>
+        <div class="layout-actions">
+          <button type="button" class="btn-ghost" id="layoutReset">Restaurar este elemento</button>
+          <button type="button" class="btn-ghost" id="layoutResetAll">Restaurar todo</button>
+        </div>
+      </section>
+
+      <section class="block actions">
+        <button type="button" class="btn-primary" id="downloadBtn">Descargar lámina (PNG)</button>
+        <p class="legal">Uso educativo. Diseño inspirado en álbumes de cromos; sin logos FIFA, Panini ni marcas comerciales.</p>
+      </section>
+    </aside>
+
+    <section class="panel panel-preview">
+      <h2 class="sr-only">Vista previa</h2>
+      <div class="examples-hint">
+        <span class="pill">Referencia</span> Foto recortada sobre fondo de color, datos abajo — como un cromo de colección.
+      </div>
+      <div class="preview-wrap">
+        <div class="card-stage" id="cardStage">
+          <canvas id="exportCanvas" width="400" height="560" aria-label="Vista previa de la lámina"></canvas>
+        </div>
+      </div>
+      <p class="preview-tip" id="previewTip">Selecciona un elemento y arrástralo en la tarjeta para moverlo.</p>
+    </section>
+  </main>
+
+  <script src="js/countries.js"></script>
+  <script src="js/editionDigits.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
