@@ -440,3 +440,36 @@ a {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+
+/* --- Accesibilidad y pulido: foco visible por teclado + movimiento reducido --- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.bg-preset-btn:focus-visible,
+.template-btn:focus-visible,
+.btn-ghost:focus-visible,
+.btn-primary:focus-visible,
+.upload-btn:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field-row-2 input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
